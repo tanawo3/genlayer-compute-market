@@ -6,8 +6,6 @@ subject to QoS, budget, and capacity constraints.
 
 import sys
 import os
-# Add the genlayer-optimizer-toolkit directory to sys.path
-sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'genlayer-optimizer-toolkit'))
 
 from genlayer_optimizer.mixed_integer import MixedIntegerProgrammingSolver
 from typing import List, Tuple, Dict, Optional
