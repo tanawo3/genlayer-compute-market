@@ -159,6 +159,26 @@ def example_compute_market():
     """
     Example: Match AI compute providers to consumers.
     """
+    # Sample Input:
+    #   Providers:
+    #     Provider_A: revenue_per_unit=10, cost_per_unit=4, capacity=100, qos=0.9
+    #     Provider_B: revenue_per_unit=8, cost_per_unit=3, capacity=150, qos=0.7
+    #     Provider_C: revenue_per_unit=12, cost_per_unit=5, capacity=80, qos=0.95
+    #   Consumers:
+    #     Consumer_1: demand=50, budget=400, min_qos=0.8
+    #     Consumer_2: demand=80, budget=600, min_qos=0.75
+    #     Consumer_3: demand=30, budget=250, min_qos=0.85
+    # Expected Output Structure:
+    #   {
+    #     "success": True,
+    #     "message": "MILP model formulated and ready for cuOpt solving.",
+    #     "variables": {
+    #       "provider_consumer_pairs": 9,
+    #       "providers": 3,
+    #       "consumers": 3
+    #     },
+    #     "note": "Extract actual assignment with var.getValue() after cuOpt solve."
+    #   }
     print("GenLayer Compute Market Optimizer Example")
     print("=" * 50)
 

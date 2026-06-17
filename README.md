@@ -13,6 +13,26 @@ Decentralize AI compute markets:
 - `contract.py` – Skeleton GenLayer intelligent contract showing integration.  
 - `example_compute_market()` – Demo runnable off‑chain.
 
+## ✅ Builder Submission Guidance
+
+**Impact Statement for Reviewers**
+- **What exact decision does GenLayer make?**  
+  The MILP matcher assigns each consumer to at most one provider (or none) to maximize total provider profit while respecting provider capacities, consumer budgets, and QoS requirements. The decision is the set of binary variables `x_{pc}` indicating which provider serves which consumer.
+
+- **Why does that decision require judgment and neutral consensus?**  
+  Matching involves trade‑offs: a provider may offer higher profit but lower QoS; a consumer may have budget constraints; biased weights or manipulated data could favor certain providers/consumers. Multi‑validator consensus ensures the input data (provider/consumer attributes) and solver settings are agreed upon, preventing collusion and guaranteeing a neutral optimum.
+
+- **What on‑chain state change follows the decision?**  
+  When integrated via an oracle/gatekeeper pattern, the matcher’s output (assignments, total profit) can be used to update on‑chain state: create matching records, escrow funds from consumers, release payments to providers upon proof of service, and apply penalties for QoS mismatches (if verifiable).
+
+**Verification Section**
+Validators can independently verify the optimizer’s output by:
+1. Obtaining the exact input data used (e.g., signed JSON, IPFS hash, or on‑chain provider/consumer registries).
+2. Using the same solver settings (time limit) and the bundled `genlayer_optimizer.mixed_integer` toolkit.
+3. Re‑running the MILP to produce the same objective value and binary assignments.
+4. Checking that the returned assignments satisfy all constraints (each consumer ≤1 provider, provider capacity not exceeded, QoS met when assigned, cost ≤ budget).
+5. For deterministic MILP (with fixed settings), validators must agree exactly on the decision‑relevant fields (the binary variables `x_{pc}`) per the Equivalence Principle.
+
 ## 🔧 How It Works
 1. **Formulate** as a Mixed‑Integer Linear Program:
    * Binary variable `x_{pc}` = 1 if provider `p` serves consumer `c`.
